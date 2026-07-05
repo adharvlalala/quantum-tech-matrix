@@ -261,9 +261,16 @@ export default function Footer({ hidePartners = false }: { hidePartners?: boolea
               style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
             >
               Organized by{" "}
-              <span className="font-black" style={{ color: "#00fa9a" }}>
-                MuLearn · Quantum Technologies IG
-              </span>
+              <a
+                href="https://mulearn.org/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-black hover:underline transition-all"
+                style={{ color: "#00fa9a" }}
+              >
+                MuLearn
+              </a>{" "}
+              · Quantum Technologies IG
             </p>
 
             <div
