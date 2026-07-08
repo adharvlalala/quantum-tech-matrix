@@ -1,18 +1,34 @@
 "use client";
 
-import { motion, useInView, animate } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
-import { GlossaryTerm } from "./GlossaryTerm";
+import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+type Goal = {
+  title: string;
+  highlight: string;
+  description: string;
+};
 
-type Stat = 
-  | { type: "number"; value: number; label: string }
-  | { type: "text"; prefix: string; highlight: string; label: string };
-
-const STATS: Stat[] = [
-  { type: "number", value: 75, label: "Participants" },
-  { type: "number", value: 3, label: "Speakers" },
-  { type: "number", value: 1, label: "Full Day" },
-  { type: "text", prefix: "Kerala's ", highlight: "1st", label: "Quantum IG Launch" },
+const GOALS: Goal[] = [
+  {
+    title: "IG & Website Launch",
+    highlight: "Official Unveiling",
+    description: "Formally launch the Quantum Technologies Interest Group and its official website to the community."
+  },
+  {
+    title: "Expert Platform",
+    highlight: "Knowledge Hub",
+    description: "Create a space for academic leaders and industry experts to share perspectives on quantum tech."
+  },
+  {
+    title: "ChatQLM Demo",
+    highlight: "Hands-on Lab",
+    description: "Introduce the ChatQLM quantum computing simulation tool for interactive participant exposure."
+  },
+  {
+    title: "Ecosystem Network",
+    highlight: "Sponsor & Community",
+    description: "Connect student talent, researchers, mentors, and industry sponsors in a persistent ecosystem."
+  }
 ];
 
 const fadeUp = {
@@ -36,27 +52,6 @@ const statItemVariants = {
   },
 };
 
-function AnimatedNumber({ value }: { value: number }) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-50px" });
-
-  useEffect(() => {
-    if (inView && ref.current) {
-      const controls = animate(0, value, {
-        duration: 2,
-        ease: "easeOut",
-        onUpdate(v) {
-          if (ref.current) {
-            ref.current.textContent = Math.round(v).toString();
-          }
-        },
-      });
-      return () => controls.stop();
-    }
-  }, [value, inView]);
-
-  return <span ref={ref}>0</span>;
-}
 
 export default function About() {
   const [isMobile, setIsMobile] = useState(false);
@@ -86,7 +81,7 @@ export default function About() {
           >
             <span
               className="text-[64px] font-black leading-none"
-              style={{ color: "#444444", fontFamily: "var(--font-space-grotesk)", lineHeight: 1 }}
+              style={{ color: "#444444", fontFamily: "var(--font-display)", lineHeight: 1 }}
             >
               01
             </span>
@@ -101,7 +96,7 @@ export default function About() {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.4 }}
               className="text-[11px] font-black uppercase tracking-[0.25em] mb-3"
-              style={{ color: "#FFFFFF", fontFamily: "var(--font-space-grotesk)" }}
+              style={{ color: "#FFFFFF", fontFamily: "var(--font-display)" }}
             >
               — About
             </motion.p>
@@ -115,7 +110,7 @@ export default function About() {
               transition={{ duration: 0.4, delay: 0.05 }}
               className="leading-[1.0] tracking-[-0.03em] mb-8"
               style={{
-                fontFamily: "var(--font-space-grotesk)",
+                fontFamily: "var(--font-display)",
                 fontSize: "clamp(2rem, 5vw, 56px)",
                 fontWeight: 900,
                 color: "#FFFFFF",
@@ -136,22 +131,22 @@ export default function About() {
             >
               <p
                 className="text-[16px] leading-[1.75]"
-                style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
+                style={{ color: "#A3A3A3", fontFamily: "var(--font-display)" }}
               >
-                Quantum Tech Matrix is the landmark launch event of the{" "}
+                Quantum Tech Matrix is the launch event of the{" "}
                 <span style={{ color: "#FFFFFF", fontWeight: 700 }}>
                   MuLearn Quantum Technologies{" "}
-                  <GlossaryTerm id="interest-group">Interest Group (IG)</GlossaryTerm>
+                  Interest Group (IG)
                 </span>{" "}
                 — the first of its kind in Kerala. Bringing together students, researchers,
                 faculty, and industry leaders under one roof.
               </p>
               <p
                 className="text-[16px] leading-[1.75]"
-                style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
+                style={{ color: "#A3A3A3", fontFamily: "var(--font-display)" }}
               >
                 From keynote sessions and live lab demonstrations to networking and the
-                official unveiling of{" "}<GlossaryTerm id="qwiki">QWiki</GlossaryTerm>{" "}— this is where theory meets action.
+                official unveiling of QWiki — this is where theory meets action.
               </p>
             </motion.div>
           </div>
@@ -177,56 +172,43 @@ export default function About() {
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.7, ease: "easeOut", times: [0, 0.15, 0.3, 0.5, 0.7, 1] }}
           >
-            <img 
-              src="/images/qtm-logo.png" 
-              alt="Quantum Tech Matrix Logo" 
+            <img
+              src="/images/qtm-logo.png"
+              alt="Quantum Tech Matrix Logo"
               className="w-full max-w-[280px] h-auto object-contain drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]"
             />
           </motion.div>
         </div>
 
-        {/* Stat chips — spring cascade: each chip bounces in staggered left-to-right */}
+        {/* Goals chips — spring cascade: each chip bounces in staggered left-to-right */}
         <motion.div
           variants={statContainerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: "-50px" }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6"
         >
-          {STATS.map((stat) => (
+          {GOALS.map((goal, idx) => (
             <motion.div
-              key={stat.label}
+              key={goal.title}
               variants={statItemVariants}
-              whileHover={isMobile ? undefined : { scale: 1.02, borderColor: "#7B2FBE", boxShadow: "0 0 20px rgba(123, 47, 190, 0.3)" }}
-              className="group relative flex flex-col gap-2 justify-center p-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-xl overflow-hidden cursor-default"
+              whileHover={isMobile ? undefined : { y: -4, borderColor: "#7B2FBE" }}
+              className="group flex flex-col justify-between p-6 md:p-8 bg-[#090710] border border-[#333333] transition-colors duration-300 min-h-[240px]"
             >
-              {/* Inner Glow */}
-              <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#7B2FBE] opacity-20 blur-3xl rounded-full" />
-              
-              <div className="relative z-10 flex flex-col gap-2">
-                {stat.type === "number" ? (
-                  <span className="text-5xl md:text-6xl font-bold bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-500 font-[family-name:var(--font-space-grotesk)]">
-                    <AnimatedNumber value={stat.value} />
-                  </span>
-                ) : (
-                  <div className="text-4xl md:text-5xl font-bold leading-tight flex flex-wrap items-baseline gap-2 font-[family-name:var(--font-space-grotesk)]">
-                    <span className="bg-clip-text text-transparent bg-gradient-to-br from-white to-gray-500">
-                      {stat.prefix}
-                    </span>
-                    <motion.span
-                      initial={{ opacity: 0, y: 20 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, margin: "-50px" }}
-                      transition={{ duration: 0.5, delay: 0.4 }}
-                      className="inline-block bg-clip-text text-transparent bg-gradient-to-r from-[#00fa9a] to-emerald-300"
-                    >
-                      {stat.highlight}
-                    </motion.span>
-                  </div>
-                )}
-                <span className="text-xs tracking-widest text-gray-400 mt-2 uppercase font-[family-name:var(--font-space-grotesk)]">
-                  {stat.label}
+              <div className="flex flex-col gap-4">
+                <span className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#00fa9a]">
+                  0{idx + 1}
                 </span>
+                <h3 className="text-xl md:text-2xl font-medium text-white tracking-tight font-sans">
+                  {goal.title}
+                </h3>
+                <p className="text-[14px] text-[#A3A3A3] leading-relaxed font-sans">
+                  {goal.description}
+                </p>
+              </div>
+              
+              <div className="text-[11px] font-medium tracking-[0.1em] text-[#7B2FBE] uppercase mt-6">
+                {goal.highlight}
               </div>
             </motion.div>
           ))}

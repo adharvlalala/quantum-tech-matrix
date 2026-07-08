@@ -30,14 +30,14 @@ function Digit({ value, label }: { value: number; label: string }) {
       >
         <span
           className="text-[18px] md:text-[28px] font-black tabular-nums text-white"
-          style={{ fontFamily: "var(--font-space-grotesk)", letterSpacing: "-0.02em" }}
+          style={{ fontFamily: "var(--font-display)", letterSpacing: "-0.02em" }}
         >
           {formatted}
         </span>
       </div>
       <span
         className="text-[8px] md:text-[9px] font-bold uppercase tracking-[0.18em]"
-        style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
+        style={{ color: "#A3A3A3", fontFamily: "var(--font-display)" }}
       >
         {label}
       </span>
@@ -64,15 +64,6 @@ export default function CountdownTimer() {
 
   return (
     <div className="flex flex-col items-center gap-3">
-      {/* Label */}
-      <div
-        className="inline-flex items-center gap-2 px-3 py-1 text-[10px] font-black uppercase tracking-[0.2em]"
-        style={{ backgroundColor: "#120F1C", color: "#FFFFFF", border: "1px solid #333333", fontFamily: "var(--font-space-grotesk)" }}
-      >
-        <span className="w-1.5 h-1.5 bg-[#00fa9a] animate-pulse inline-block rounded-full shadow-[0_0_8px_#00fa9a]" />
-        {isOver ? "Event Live Now" : "T-Minus"}
-      </div>
-
       {!isOver ? (
         <div className="flex items-start gap-1 md:gap-3">
           <Digit value={timeLeft.days} label="Days" />
@@ -84,7 +75,7 @@ export default function CountdownTimer() {
           <Digit value={timeLeft.seconds} label="Secs" />
         </div>
       ) : (
-        <p className="text-lg font-black text-[#FFFFFF] uppercase tracking-widest" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+        <p className="text-lg font-black text-[#FFFFFF] uppercase tracking-widest" style={{ fontFamily: "var(--font-display)" }}>
           The event has begun.
         </p>
       )}

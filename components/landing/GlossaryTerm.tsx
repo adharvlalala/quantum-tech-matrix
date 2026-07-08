@@ -252,7 +252,7 @@ export function GlossaryTerm({ id, children }: { id: string; children: React.Rea
                 {/* Type badge */}
                 <p
                   style={{
-                    fontFamily: "var(--font-space-grotesk)",
+                    fontFamily: "var(--font-display)",
                     fontSize: "9px",
                     fontWeight: 700,
                     letterSpacing: "0.22em",
@@ -267,7 +267,7 @@ export function GlossaryTerm({ id, children }: { id: string; children: React.Rea
                 {/* Term name */}
                 <p
                   style={{
-                    fontFamily: "var(--font-space-grotesk)",
+                    fontFamily: "var(--font-display)",
                     fontSize: "15px",
                     fontWeight: 700,
                     color: "#FFFFFF",
@@ -290,7 +290,7 @@ export function GlossaryTerm({ id, children }: { id: string; children: React.Rea
                 {/* Definition */}
                 <p
                   style={{
-                    fontFamily: "var(--font-space-grotesk)",
+                    fontFamily: "var(--font-display)",
                     fontSize: "12px",
                     color: "#A3A3A3",
                     lineHeight: 1.68,

@@ -22,11 +22,11 @@ export default function PrivacyPolicyPage() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
               className="text-[48px] md:text-[64px] leading-[110%] tracking-[-0.03em] font-black text-white uppercase"
-              style={{ fontFamily: "var(--font-space-grotesk)" }}
+              style={{ fontFamily: "var(--font-display)" }}
             >
               Privacy <span style={{ color: "#7B2FBE" }}>Policy</span>
             </motion.h1>
-            <p className="text-[13px] text-[#A3A3A3] mt-4 tracking-[0.05em] uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+            <p className="text-[13px] text-[#A3A3A3] mt-4 tracking-[0.05em] uppercase" style={{ fontFamily: "var(--font-display)" }}>
               Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
             </p>
           </div>
@@ -37,7 +37,7 @@ export default function PrivacyPolicyPage() {
           <div className="max-w-[800px] mx-auto flex flex-col gap-12">
             
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 1. Introduction
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -46,7 +46,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 2. Data We Collect
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -61,7 +61,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 3. How We Use Your Data
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -76,7 +76,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 4. Data Security
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -85,7 +85,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 5. Your Legal Rights
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>
@@ -94,7 +94,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="flex flex-col gap-4">
-              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-space-grotesk)" }}>
+              <h2 className="text-[24px] font-bold tracking-[-0.02em] text-white uppercase" style={{ fontFamily: "var(--font-display)" }}>
                 6. Contact Us
               </h2>
               <p className="text-[15px] leading-[160%] text-[#A3A3A3]" style={{ fontFamily: "'Inter', sans-serif" }}>

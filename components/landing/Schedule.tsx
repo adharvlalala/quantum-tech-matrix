@@ -1,28 +1,22 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { GlossaryTerm } from "./GlossaryTerm";
 
-const EVENTS = [
-  { title: "Keynote by Shri CP John", desc: <>Opening address from the Hon&apos;ble Transport Minister of Kerala, signaling strong institutional backing for the state&apos;s quantum ambitions.</> },
-  { title: "Website Launch", desc: <>Official public launch of QWiki — Kerala&apos;s first community-built quantum knowledge base.</> },
-  { title: "Keynote — Prof. Mathew Chandrankunnel", desc: <>A deep-dive into the philosophical and scientific foundations of <GlossaryTerm id="quantum-mechanics">quantum mechanics</GlossaryTerm> and real-world implications.</> },
-  { title: "ChatQLM Lab Demo", desc: <>Hands-on with <GlossaryTerm id="chatqlm">ChatQLM</GlossaryTerm>, a quantum language model simulator. Experience quantum computation interactively.</> },
-  { title: "Networking", desc: <>Curated sessions connecting students, researchers, mentors, and industry professionals in the quantum space.</> },
-  { title: "Certificates for All", desc: <>Every attendee receives an official MuLearn certificate — a verified credential for your quantum journey.</> },
+const SCHEDULE_ITEMS = [
+  { time: "10:00 AM – 10:10 AM", title: "Invitation", desc: "Welcoming guests and setting the stage." },
+  { time: "10:10 AM – 10:30 AM", title: "Introduction", desc: "Overview of the Quantum Technologies Interest Group (IG) launch." },
+  { time: "10:30 AM – 11:00 AM", title: "Minister's Speech", desc: "Address by Shri CP John, Minister of Transport, Government of Kerala." },
+  { time: "11:00 AM – 11:15 AM", title: "Website Launch", desc: "Official launch of the website and speech by Manoj Sir, Mentor." },
+  { time: "11:15 AM – 12:00 PM", title: "Keynote", desc: "Keynote address by Prof. Dr. Mathew Chandrankunnel CMI." },
+  { time: "12:00 PM – 12:10 PM", title: "Break", desc: "Short intermission." },
+  { time: "12:10 PM – 01:00 PM", title: "Interactive Session", desc: "Audience Q&A and active discussion." },
+  { time: "01:00 PM – 02:15 PM", title: "Lunch Break", desc: "Lunch and group networking photo (at 1:45 PM)." },
+  { time: "02:20 PM – 02:35 PM", title: "ChatQLM Demo", desc: "Quantum Computing Lab Simulation Demo by Nanostuff Technologies, powered by SuperQ Quantum Computing." },
+  { time: "02:35 PM – 03:05 PM", title: "Networking Session", desc: "Session led by G Hari Kumar, Founder Editor, TikTalk newsletter." },
+  { time: "03:05 PM – 03:25 PM", title: "Company Sponsors", desc: "Brief segment honoring sponsor companies." },
+  { time: "03:25 PM – 03:45 PM", title: "Vote of Thanks", desc: "Gratitude remarks." },
+  { time: "03:45 PM – 04:00 PM", title: "Feedback", desc: "Feedback forms collection." }
 ];
-
-const containerVariants = {
-  hidden: {},
-  // Slower stagger so each card reads like a line of terminal output
-  visible: { transition: { staggerChildren: 0.12 } },
-};
-
-const cardVariants = {
-  // Slight left offset on entry — items appear to emerge from left, like terminal text
-  hidden: { opacity: 0, y: 24, x: -6 },
-  visible: { opacity: 1, y: 0, x: 0, transition: { duration: 0.38, ease: [0.22, 1, 0.36, 1] as [number, number, number, number] } },
-};
 
 export default function Schedule() {
   return (
@@ -39,7 +33,7 @@ export default function Schedule() {
           <div>
             <p
               className="text-[11px] font-black uppercase tracking-[0.25em] mb-3"
-              style={{ color: "#FFFFFF", fontFamily: "var(--font-space-grotesk)" }}
+              style={{ color: "#FFFFFF", fontFamily: "var(--font-display)" }}
             >
               — 04 / Programme
             </p>
@@ -51,74 +45,49 @@ export default function Schedule() {
               transition={{ duration: 0.4 }}
               className="leading-[1.0] tracking-[-0.03em]"
               style={{
-                fontFamily: "var(--font-space-grotesk)",
+                fontFamily: "var(--font-display)",
                 fontSize: "clamp(2rem, 5vw, 56px)",
                 fontWeight: 900,
                 color: "#FFFFFF",
               }}
             >
-              What to <span style={{ color: "#7B2FBE" }}>Expect</span>
+              Event <span style={{ color: "#7B2FBE" }}>Schedule</span>
             </motion.h2>
           </div>
-          {/* Counter watermark */}
-          <span
-            className="hidden md:block text-[64px] font-black leading-none text-right select-none"
-            style={{ color: "#444444", fontFamily: "var(--font-space-grotesk)" }}
-            aria-hidden="true"
-          >
-            06
-          </span>
         </div>
 
-        {/* Card grid */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[1px] bg-[#333333]"
-          style={{ border: "1px solid #333333" }}
-        >
-          {EVENTS.map((ev, i) => (
-            <motion.article
-              key={ev.title}
-              variants={cardVariants}
-              className="relative flex flex-col justify-between p-5 md:p-8 cursor-default group overflow-hidden min-h-[auto] md:min-h-[260px] transition-colors duration-500 ease-out bg-[#120F1C] hover:bg-[#00fa9a]"
+        {/* Vertical timeline */}
+        <div className="relative border-l border-[#333333] pl-6 md:pl-8 ml-2 md:ml-4 space-y-6 md:space-y-8">
+          {SCHEDULE_ITEMS.map((item, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              className="relative group"
             >
-              {/* Giant Background Number */}
-              <div 
-                className="absolute top-2 right-4 text-[80px] font-black leading-none transition-colors duration-500 select-none text-white/[0.03] group-hover:text-[#090710]/[0.1]"
-                style={{ fontFamily: "var(--font-space-grotesk)", letterSpacing: "-0.05em" }}
-                aria-hidden="true"
-              >
-                {String(i + 1).padStart(2, "0")}
+              {/* Dot indicator */}
+              <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#120F1C] border-2 border-[#333333] group-hover:border-[#00fa9a] group-hover:bg-[#00fa9a] transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.8)]" />
+
+              <div className="flex flex-col md:flex-row md:items-start gap-1 md:gap-8">
+                {/* Time badge */}
+                <div className="text-[12px] font-black uppercase tracking-[0.1em] text-[#00fa9a] md:w-[200px] shrink-0 font-[family-name:var(--font-display)]">
+                  {item.time}
+                </div>
+                {/* Title & Description */}
+                <div>
+                  <h3 className="text-base md:text-lg font-bold text-white mb-1 uppercase tracking-tight font-[family-name:var(--font-display)]">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs md:text-sm text-[#A3A3A3] font-[family-name:var(--font-display)] leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
-
-              {/* Top content */}
-              <div className="relative z-10 flex flex-col gap-4">
-                {/* Decorative accent line */}
-                <div className="w-12 h-[3px] transition-colors duration-500 bg-[#333333] group-hover:bg-[#090710]" />
-                
-                {/* Title */}
-                <h3
-                  className="text-xl md:text-2xl font-black leading-[1.15] tracking-tight mt-4 transition-colors duration-500 text-white group-hover:text-[#090710]"
-                  style={{ fontFamily: "var(--font-space-grotesk)" }}
-                >
-                  {ev.title}
-                </h3>
-              </div>
-
-              {/* Desc */}
-              <p
-                className="relative z-10 text-[14px] md:text-[15px] leading-[1.6] mt-6 transition-colors duration-500 text-[#A3A3A3] group-hover:text-[#090710]"
-                style={{ fontFamily: "var(--font-space-grotesk)", fontWeight: 500 }}
-              >
-                {ev.desc}
-              </p>
-
-            </motion.article>
+            </motion.div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </section>

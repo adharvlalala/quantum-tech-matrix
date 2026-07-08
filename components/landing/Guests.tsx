@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { TiltCard } from "./TiltCard";
 
 const GUESTS = [
-  { id: "g1", name: "Shri CP John", role: "Hon'ble Chief Guest", position: "Minister of Transport, Government of Kerala", image: "/images/guest1.png" },
+  { id: "g1", name: "Shri CP John", role: "Chief Guest", position: "Minister of Transport, Government of Kerala", image: "/images/guest1.png" },
   { id: "g2", name: "Prof. Dr. Mathew Chandrankunnel", role: "Keynote Speaker", position: "Quantum Physicist", image: "/images/guest2.png" },
   { id: "g3", name: "Deepu S Nath", role: "Chief Volunteer - MuLearn", position: "Managing Director @ FAYA", image: "/images/guest3.png" },
   { id: "g4", name: "Shri Manoj Joseph", role: "Mentor (Online)", position: "Director, SuperQ Quantum, Canada", image: "/images/guest4.png" },
@@ -22,7 +22,7 @@ export default function Guests() {
         <div className="mb-10 md:mb-14">
           <p
             className="text-[10px] md:text-[11px] font-black uppercase tracking-[0.25em] mb-2 md:mb-3"
-            style={{ color: "#FFFFFF", fontFamily: "var(--font-space-grotesk)" }}
+            style={{ color: "#FFFFFF", fontFamily: "var(--font-display)" }}
           >
             — 03 / Special Guests
           </p>
@@ -34,7 +34,7 @@ export default function Guests() {
             transition={{ duration: 0.4 }}
             className="leading-[1.0] tracking-[-0.03em]"
             style={{
-              fontFamily: "var(--font-space-grotesk)",
+              fontFamily: "var(--font-display)",
               fontSize: "clamp(1.75rem, 4vw, 56px)",
               fontWeight: 900,
               color: "#FFFFFF",
@@ -95,19 +95,19 @@ export default function Guests() {
                     <div className="p-3.5 md:p-5 flex-1 flex flex-col justify-start">
                       <h3
                         className="text-[12px] md:text-[15px] font-black uppercase tracking-[0.05em] mb-1 group-hover:text-[#00fa9a] transition-colors relative z-10 line-clamp-2"
-                        style={{ color: "#FFFFFF", fontFamily: "var(--font-space-grotesk)", minHeight: "2.4em" }}
+                        style={{ color: "#FFFFFF", fontFamily: "var(--font-display)", minHeight: "2.4em" }}
                       >
                         {guest.name}
                       </h3>
                       <p
                         className="text-[9px] md:text-[12px] uppercase tracking-[0.1em] relative z-10 mb-1.5 md:mb-2"
-                        style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
+                        style={{ color: "#A3A3A3", fontFamily: "var(--font-display)" }}
                       >
                         {guest.role || "\u00A0"}
                       </p>
                       <p
                         className="text-[9px] md:text-[11px] leading-[140%] relative z-10 line-clamp-3 md:line-clamp-none"
-                        style={{ color: "#888888", fontFamily: "var(--font-space-grotesk)" }}
+                        style={{ color: "#888888", fontFamily: "var(--font-display)" }}
                       >
                         {guest.position}
                       </p>

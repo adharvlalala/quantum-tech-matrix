@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import CountdownTimer from "./CountdownTimer";
-import { GlossaryTerm } from "./GlossaryTerm";
 
 // ── Quantum Superposition Canvas — strict neo-brutalist palette ──────────────
 
@@ -326,7 +325,7 @@ export default function Hero() {
     <section
       ref={sectionRef}
       aria-labelledby="qtm-hero-heading"
-      className="relative min-h-[100dvh] flex flex-col items-center justify-start md:justify-center px-5 md:px-8 pt-[88px] pb-12 md:pt-20 md:pb-20 overflow-hidden"
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center px-5 md:px-8 py-12 md:py-20 overflow-hidden"
       style={{ backgroundColor: "transparent" }} // Inherits #090710 from layout
     >
       <QuantumCanvas />
@@ -335,19 +334,7 @@ export default function Hero() {
       <div className="absolute top-14 left-0 right-0 h-[1px] bg-[#333333] pointer-events-none" />
 
       {/* Content */}
-      <div className="relative z-10 max-w-[920px] mx-auto w-full flex flex-col items-center text-center gap-4 md:gap-5 -mt-4 md:-mt-16">
-
-        {/* Status badge — dark flat surface */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="inline-flex items-center gap-2 px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-[#FFFFFF]"
-          style={{ backgroundColor: "#120F1C", border: "1px solid #333333", fontFamily: "var(--font-space-grotesk)" }}
-        >
-          <span className="w-1.5 h-1.5 bg-[#00fa9a] animate-pulse inline-block rounded-full shadow-[0_0_8px_#00fa9a]" />
-          MuLearn · Quantum Technologies IG · Official Launch
-        </motion.div>
+      <div className="relative z-10 max-w-[920px] mx-auto w-full flex flex-col items-center justify-center text-center gap-6 md:gap-8 mt-8 md:mt-0">
 
         {/* Countdown */}
         <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.3, delay: 0.12 }}>
@@ -360,7 +347,7 @@ export default function Hero() {
           id="qtm-hero-heading"
           className="leading-[0.95] tracking-[-0.04em] w-full"
           style={{
-            fontFamily: "var(--font-space-grotesk)",
+            fontFamily: "var(--font-display)",
             fontSize: "clamp(4rem, 13vw, 96px)",
             fontWeight: 900,
           }}
@@ -390,28 +377,16 @@ export default function Hero() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: 0.55 }}
-          className="max-w-lg text-[16px] leading-[1.65] text-left"
-          style={{ color: "#A3A3A3", fontFamily: "var(--font-space-grotesk)" }}
+          className="max-w-lg text-[16px] leading-[1.65] text-center"
+          style={{ color: "#A3A3A3", fontFamily: "var(--font-display)" }}
         >
           Welcome to <strong className="text-white font-bold">Quantum Tech Matrix</strong> — the premier launch event of the MuLearn Quantum Technologies IG. Join industry leaders, researchers, and students for a full-day summit featuring keynote sessions, interactive{" "}
-          <GlossaryTerm id="lab-simulations">lab simulations</GlossaryTerm>, and the unveiling of Kerala&apos;s first{" "}
-          <GlossaryTerm id="quantum-community">quantum community</GlossaryTerm>.
+          lab simulations, and the unveiling of Kerala&apos;s first{" "}
+          quantum community.
         </motion.p>
 
 
       </div>
-
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.6, duration: 0.6 }}
-        className="absolute bottom-8 left-8 flex flex-col items-start gap-2"
-        aria-hidden="true"
-      >
-        <span className="text-[9px] font-black uppercase tracking-[0.25em] text-[#A3A3A3]" style={{ fontFamily: "var(--font-space-grotesk)" }}>
-          Scroll
-        </span>
-        <div className="w-[1px] h-10 bg-[#333333]" />
-      </motion.div>
     </section>
   );
 }
