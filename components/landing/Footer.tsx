@@ -2,17 +2,19 @@
 
 import { BorderBeam } from "@/registry/magicui/border-beam";
 
-const PARTNERS_DATA: { id: string; name: string; role: string; description: string; isPlatinum?: boolean; isGold?: boolean; isSilver?: boolean; image?: string; bgBlack?: boolean; bgWhite?: boolean; imageClassName?: string; url?: string }[] = [
+const PARTNERS_DATA: { id: string; name: string; role: string; description: string; isPlatinum?: boolean; isGold?: boolean; isSilver?: boolean; isAcademic?: boolean; image?: string; bgBlack?: boolean; bgWhite?: boolean; imageClassName?: string; url?: string }[] = [
   { id: "p1", name: "ALTOS", role: "Platinum Sponsor", description: "An Acer Group Company.", isPlatinum: true, image: "/images/altos.png", bgBlack: true, url: "https://www.altoscomputing.com/en-IN" },
   { id: "p2", name: "ChatQLM", role: "Gold Sponsor", description: "Driving the future of deep tech and computational boundaries.", isGold: true, image: "/images/chatqlm.png", bgWhite: true, url: "https://www.chatqlm.com/" },
   { id: "p3", name: "nanoStuffs", role: "Gold Sponsor", description: "Lets Grow Together!", isGold: true, image: "/images/nanostuffs.png", bgBlack: true, imageClassName: "scale-125 origin-left", url: "https://www.nanostuffs.com/" },
   { id: "p4", name: "ebiz", role: "Silver Sponsor", description: "Emerging Technologies", isSilver: true, image: "/images/ebiz.png", bgWhite: true, imageClassName: "scale-150 translate-x-3" },
+  { id: "p5", name: "IIIT Kottayam", role: "Academic Sponsor", description: "Indian Institute of Information Technology Kottayam", isAcademic: true, image: "/images/iiit-kottayam.jpg", bgWhite: true, url: "https://www.iiitkottayam.ac.in" },
 ];
 
 export default function Footer({ hidePartners = false }: { hidePartners?: boolean }) {
   const PLATINUM_SPONSORS = PARTNERS_DATA.filter((p) => p.isPlatinum);
   const GOLD_SPONSORS = PARTNERS_DATA.filter((p) => p.isGold);
   const SILVER_SPONSORS = PARTNERS_DATA.filter((p) => p.isSilver);
+  const ACADEMIC_SPONSORS = PARTNERS_DATA.filter((p) => p.isAcademic);
 
   return (
     <footer
@@ -152,6 +154,44 @@ export default function Footer({ hidePartners = false }: { hidePartners?: boolea
                         <img src={p.image} alt={p.name} className={`max-h-full max-w-[95%] object-contain filter group-hover:brightness-125 transition-all duration-300 ${p.imageClassName || ""}`} />
                       </div>
                       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[70px] bg-[#C0C0C0]/10 blur-[30px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {ACADEMIC_SPONSORS.length > 0 && (
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-black uppercase tracking-[0.25em] text-[#93C5FD] font-[family-name:var(--font-display)]">Academic Sponsor</span>
+                  <div className="flex-1 h-px bg-[#333333]" />
+                </div>
+                <div className="flex flex-wrap gap-6 justify-start">
+                  {ACADEMIC_SPONSORS.map((p, idx) => (
+                    <a
+                      key={p.id}
+                      href={p.url || "#"}
+                      target={p.url ? "_blank" : undefined}
+                      rel={p.url ? "noopener noreferrer" : undefined}
+                      className={`w-[240px] h-[95px] border transition-all duration-500 rounded-md p-3 flex flex-col justify-between group relative overflow-hidden bg-white border-[#e5e5e5] hover:border-[#93C5FD]/50 hover:shadow-[0_0_20px_rgba(147,197,253,0.3)] ${p.url ? 'cursor-pointer' : 'cursor-default'}`}
+                    >
+                      <BorderBeam
+                        size={80}
+                        duration={4.5}
+                        delay={idx * 0.4}
+                        colorFrom="#93C5FD"
+                        colorTo="#60A5FA"
+                        className="opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                      />
+                      <div className="flex items-center justify-end">
+                        <span className="text-[7.5px] font-bold uppercase tracking-[0.15em] text-[#737373] font-[family-name:var(--font-display)]">
+                          {p.role}
+                        </span>
+                      </div>
+                      <div className="w-full h-[45px] flex items-end">
+                        <img src={p.image} alt={p.name} className={`max-h-full max-w-[95%] object-contain filter group-hover:brightness-125 transition-all duration-300 ${p.imageClassName || ""}`} />
+                      </div>
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160px] h-[70px] bg-[#93C5FD]/10 blur-[30px] opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
                     </a>
                   ))}
                 </div>
