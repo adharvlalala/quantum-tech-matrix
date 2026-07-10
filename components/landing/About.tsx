@@ -36,7 +36,6 @@ const fadeUp = {
   visible: { opacity: 1, y: 0 },
 };
 
-// Spring cascade variants for the stat chips
 const statContainerVariants = {
   hidden: {},
   visible: { transition: { staggerChildren: 0.1, delayChildren: 0.05 } },
@@ -51,7 +50,6 @@ const statItemVariants = {
     transition: { type: "spring" as const, stiffness: 260, damping: 18 },
   },
 };
-
 
 export default function About() {
   const [isMobile, setIsMobile] = useState(false);
@@ -72,9 +70,8 @@ export default function About() {
     >
       <div className="max-w-[1100px] mx-auto">
 
-        {/* Section index + heading row */}
         <div className="flex items-start gap-8 mb-12">
-          {/* Large section number — stark muted gray watermark */}
+
           <div
             className="hidden md:flex flex-col items-center pt-2"
             aria-hidden="true"
@@ -119,7 +116,6 @@ export default function About() {
               About Quantum<br />Tech <span style={{ color: "#7B2FBE" }}>Matrix</span>
             </motion.h2>
 
-            {/* Body */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -151,7 +147,6 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* Right Column: Event Logo with Smooth High-Tech Glitch */}
           <motion.div
             className="hidden lg:flex flex-col items-center justify-center pl-8 pt-4"
             initial={{ opacity: 0, filter: "blur(10px)", scale: 0.95, x: 20 }}
@@ -180,7 +175,6 @@ export default function About() {
           </motion.div>
         </div>
 
-        {/* Goals chips — spring cascade: each chip bounces in staggered left-to-right */}
         <motion.div
           variants={statContainerVariants}
           initial="hidden"
@@ -206,7 +200,7 @@ export default function About() {
                   {goal.description}
                 </p>
               </div>
-              
+
               <div className="text-[11px] font-medium tracking-[0.1em] text-[#7B2FBE] uppercase mt-6">
                 {goal.highlight}
               </div>

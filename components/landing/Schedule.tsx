@@ -28,7 +28,6 @@ export default function Schedule() {
     >
       <div className="max-w-[1100px] mx-auto">
 
-        {/* Header row */}
         <div className="flex items-end justify-between mb-14 gap-4">
           <div>
             <p
@@ -56,7 +55,6 @@ export default function Schedule() {
           </div>
         </div>
 
-        {/* Vertical timeline */}
         <div className="relative border-l border-[#333333] pl-6 md:pl-8 ml-2 md:ml-4 space-y-6 md:space-y-8">
           {SCHEDULE_ITEMS.map((item, idx) => (
             <motion.div
@@ -67,15 +65,15 @@ export default function Schedule() {
               transition={{ duration: 0.35, delay: idx * 0.05 }}
               className="relative group"
             >
-              {/* Dot indicator */}
+
               <div className="absolute -left-[31px] md:-left-[39px] top-1.5 w-3 h-3 rounded-full bg-[#120F1C] border-2 border-[#333333] group-hover:border-[#00fa9a] group-hover:bg-[#00fa9a] transition-all duration-300 shadow-[0_0_10px_rgba(0,0,0,0.8)]" />
 
               <div className="flex flex-col md:flex-row md:items-start gap-1 md:gap-8">
-                {/* Time badge */}
+
                 <div className="text-[12px] font-black uppercase tracking-[0.1em] text-[#00fa9a] md:w-[200px] shrink-0 font-[family-name:var(--font-display)]">
                   {item.time}
                 </div>
-                {/* Title & Description */}
+
                 <div>
                   <h3 className="text-base md:text-lg font-bold text-white mb-1 uppercase tracking-tight font-[family-name:var(--font-display)]">
                     {item.title}

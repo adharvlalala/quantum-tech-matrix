@@ -36,7 +36,7 @@ export default function QtmNavbar() {
     e.preventDefault();
     const element = document.getElementById(targetId);
     if (element) {
-      const offset = 70; // height of sticky navbar + breathing room
+      const offset = 70; 
       const elementPosition = element.getBoundingClientRect().top + window.scrollY;
       const offsetPosition = elementPosition - offset;
 
@@ -62,7 +62,7 @@ export default function QtmNavbar() {
           className="flex justify-between items-center px-6 md:px-8 h-14 max-w-[1400px] mx-auto"
           aria-label="Quantum Tech Matrix navigation"
         >
-          {/* LEFT: Brand Wordmark */}
+
           <div className="flex items-center">
             <Link href="/quantum-tech-matrix" className="focus-visible:outline-none" aria-label="Quantum Tech Matrix">
               <span
@@ -74,9 +74,8 @@ export default function QtmNavbar() {
             </Link>
           </div>
 
-          {/* RIGHT: Nav links & Contact Dropdown */}
           <div className="flex items-center gap-0">
-            {/* Desktop Navigation */}
+
             <div className="hidden md:flex items-center gap-0">
               {NAV_LINKS.map((link) => (
                 <a
@@ -89,7 +88,7 @@ export default function QtmNavbar() {
                   {link.label}
                 </a>
               ))}
-              {/* Contact Dropdown */}
+
               <div className="relative group h-14 flex items-center">
                 <button
                   className="px-4 h-14 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-[0.12em] text-[#A3A3A3] transition-colors duration-100 group-hover:text-[#FFFFFF] group-hover:bg-[#120F1C] focus-visible:outline-none cursor-pointer"
@@ -108,7 +107,6 @@ export default function QtmNavbar() {
               </div>
             </div>
 
-            {/* Mobile hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -121,7 +119,6 @@ export default function QtmNavbar() {
         </nav>
       </header>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
@@ -151,7 +148,6 @@ export default function QtmNavbar() {
                 </a>
               ))}
 
-              {/* Mobile Contact Section */}
               <div className="px-6 py-4 flex flex-col gap-4" style={{ fontFamily: "var(--font-display)" }}>
                 <span className="text-[13px] font-bold text-white uppercase tracking-[0.1em]">Contact</span>
                 <div className="flex flex-col gap-3 pl-4 border-l-2 border-[#333333]">
